@@ -1,10 +1,10 @@
 +++
-date = '2026-06-23T10:14:26-07:00'
-draft = true
+date = '2026-07-31T8:00:00-07:00'
+draft = false
 title = 'Second Brain Part 1'
 +++
 
-At work I've been required to do a lot more with AI. I work at Google, so AI is pretty big there right now. And while I do find that I have to write less code and spend more time describing structures instead, the work of crafting a program is still there. However, since it does speed up development for me at this point, I decided that I should utilize the tool for my personal projects as well. This is partly to get better at using AI, but also to just write things that I otherwise wouldn't have time to write. In addition, incorporating local AI in some of these tools lets me build some things I just couldn't before.
+At work I've been required to do a lot more with AI. I work at Google, so AI is pretty big there right now. And while I do find that I have to write less code and spend more time describing structures instead, the work of crafting a program is still there. However, since it does speed up development for me at this point, I decided that I should utilize the tool for my personal projects as well. This is partly to get better at using AI, but also to just write things that I otherwise wouldn't have time to write. In addition, incorporating local AI in some of these tools lets me build some things I couldn't before.
 
 ## The Problem
 
@@ -30,10 +30,10 @@ With the above problem to solve, the requirements start to form. On a basic leve
 2. **Self Organization** - The system should be able to file away all notes into their appropriate locations automatically.
 3. **Surface Important Items** - Things that I need to deal with should be surfaced so that I remember them.
 4. **Easy to Query** - Finding information should be easily done with a simple text or voice command.
-5. **Open Formats** - All of my data should be in easily readable open formats. Nothing proprietary or binary. I even want to stay away from storing my source-of-truth data in a database since that's not something a human can just open and read.
+5. **Open Formats** - All of my data should be in easily readable open formats. Nothing proprietary or binary. I want to stay away from storing my source-of-truth data in a database since that's not something a human can just open and read.
 6. **Cheap** - Either self-hosted on hardware I already own, or able to be served by some sort of free hosting solution.
 
-These basic requirements would hopefully give me an app that I can use wherever I am to quickly and cheaply file my thoughts and re-surface them when needed. Five years ago I would have said that numbers 2 and 4 were the hard ones, maybe impossible for me to program, but they are the ones that matter most. Luckily, we live in a world where those problems are now solvable.
+These basic requirements would hopefully give me an app that I can use wherever I am to quickly and cheaply file my thoughts and re-surface them when needed. Five years ago I would have said that numbers `2` and `4` were the hard ones, maybe impossible for me to program, but they are the ones that matter most. Luckily, we live in a world where those problems are now solvable.
 
 ## The Tech
 
@@ -131,4 +131,4 @@ That covers getting data into The Diagram, which is the part I care most about. 
 
 I have 8 projects, 4 standalone notes, and several daily notes and lists from the last 2 months as I've been developing the app. I actually often use Teravangian to jot down ideas to improve it. The daily note can often replace the bullet journal entries I used to take.
 
-In [part 2]({{< ref "/posts/2026/second-brain-part2" >}}) I'll go through the rest of the app including browsing the vault, querying it with an LLM, the dashboard, and some settings. In part 3, I'll talk about the process I took leveraging AI to build this app.
+In part 2 I'll go through the rest of the app including browsing the vault, querying it with an LLM, the dashboard, and some settings. In part 3, I'll talk about the process I took leveraging AI to build this app.
