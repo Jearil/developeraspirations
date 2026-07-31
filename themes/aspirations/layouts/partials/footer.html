@@ -29,7 +29,7 @@
 function openLightbox(img) {
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    lightboxImg.src = img.src;
+    lightboxImg.src = img.dataset.full || img.currentSrc || img.src;
     lightboxImg.alt = img.alt;
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';

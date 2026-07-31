@@ -1,6 +1,7 @@
-<figure class="medium-image">
-  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" onclick="openLightbox(this)">
-  {{- if .Text }}
-  <figcaption>{{ .Text }}</figcaption>
-  {{- end }}
-</figure>
+{{- partial "image-figure.html" (dict
+  "page"    .PageInner
+  "src"     .Destination
+  "alt"     .PlainText
+  "caption" (or .Title .Text)
+  "isBlock" .IsBlock
+) -}}

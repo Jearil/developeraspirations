@@ -46,6 +46,9 @@ copyright = 'Colin Miller'
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.parser]
+      # The image render hook emits <figure>, which is invalid inside <p>.
+      wrapStandAloneImageWithinParagraph = false
   [markup.highlight]
     style = 'base16-snazzy'
     noClasses = true

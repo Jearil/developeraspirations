@@ -1,10 +1,9 @@
-{{- $src := .Get "src" -}}
-{{- $alt := .Get "alt" | default "" -}}
-{{- $caption := .Get "caption" | default $alt -}}
-
-<figure class="medium-image">
-  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" onclick="openLightbox(this)">
-  {{- if $caption }}
-  <figcaption>{{ $caption }}</figcaption>
-  {{- end }}
-</figure>
+{{- $caption := .Get "caption" -}}
+{{- if not $caption }}{{- $caption = .Get "alt" -}}{{ end -}}
+{{- partial "image-figure.html" (dict
+  "page"    .Page
+  "src"     (.Get "src")
+  "alt"     (.Get "alt" | default "")
+  "caption" $caption
+  "isBlock" true
+) -}}

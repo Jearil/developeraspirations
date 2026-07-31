@@ -1,0 +1,83 @@
+{{- /*
+  Renders an image as a responsive figure with WebP variants.
+
+  @param {page}   page      Page for resolving bundle resources (.PageInner from render hooks)
+  @param {string} src       Destination as authored
+  @param {string} alt       Plain-text alternative description
+  @param {any}    caption   Optional caption
+  @param {bool}   isBlock   Wrap in <figure>; false for inline images
+*/ -}}
+{{- $page    := .page -}}
+{{- $src     := .src | default "" -}}
+{{- $alt     := .alt | default "" -}}
+{{- $caption := .caption | default "" -}}
+{{- $isBlock := true -}}
+{{- if isset . "isBlock" }}{{- $isBlock = .isBlock -}}{{ end -}}
+
+{{- /* Resolve destination: page resource, then global resource. Mirrors Hugo's embedded hook. */ -}}
+{{- $u    := urls.Parse $src -}}
+{{- $href := $u.String -}}
+{{- $img  := false -}}
+{{- if and $href (not $u.IsAbs) -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or ($page.Resources.Get $path) (resources.Get $path) -}}
+    {{- $img  = . -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{- $href = printf "%s?%s" $href . -}}{{ end -}}
+    {{- with $u.Fragment }}{{- $href = printf "%s#%s" $href . -}}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* $hasDims: Hugo built a real imageResource, so .Width/.Height are safe to read.
+       $processable: also safe to transform. GIF excluded -- resizing flattens animation. */ -}}
+{{- $hasDims     := false -}}
+{{- $processable := false -}}
+{{- with $img -}}
+  {{- $hasDims     = in (slice "jpeg" "png" "tiff" "bmp" "gif" "webp") .MediaType.SubType -}}
+  {{- $processable = and $hasDims (ne .MediaType.SubType "gif") -}}
+{{- end -}}
+
+{{- if $isBlock }}<figure class="medium-image">{{ end -}}
+{{- if $processable -}}
+  {{- /* Quality and hint must be in the spec string: [imaging.webp] needs Hugo >= 0.155.
+         Swap "photo" for "drawing" if screenshot text looks soft. */ -}}
+  {{- $spec := "webp q90 photo" -}}
+
+  {{- /* Clamp every target to the source width -- Resize upscales, and CSS caps display at 768px. */ -}}
+  {{- $w     := $img.Width -}}
+  {{- $baseW := $w -}}
+  {{- if gt $w 768 }}{{- $baseW = 768 -}}{{ end -}}
+
+  {{- $widths := slice $baseW -}}
+  {{- if gt $baseW 480 }}{{- $widths = $widths | append 480 -}}{{ end -}}
+  {{- if ge $w 1024 -}}
+    {{- $retinaW := $w -}}
+    {{- if gt $w 1536 }}{{- $retinaW = 1536 -}}{{ end -}}
+    {{- $widths = $widths | append $retinaW -}}
+  {{- end -}}
+
+  {{- $base   := $img.Resize (printf "%dx %s" $baseW $spec) -}}
+  {{- $srcset := slice -}}
+  {{- range $widths -}}
+    {{- with $img.Resize (printf "%dx %s" . $spec) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) -}}
+    {{- end -}}
+  {{- end -}}
+
+  <img src="{{ $base.RelPermalink }}"
+       srcset="{{ delimit $srcset ", " }}"
+       sizes="(max-width: 60rem) 80vw, 768px"
+       width="{{ $base.Width }}" height="{{ $base.Height }}"
+       alt="{{ $alt }}" loading="lazy" decoding="async"
+       data-full="{{ $img.RelPermalink }}" onclick="openLightbox(this)">
+{{- else -}}
+  {{- /* GIF, SVG, remote, or unresolved: pass through untouched. */ -}}
+  <img src="{{ $href | safeURL }}"
+       {{- if $hasDims }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }}
+       alt="{{ $alt }}" loading="lazy" decoding="async"
+       data-full="{{ $href | safeURL }}" onclick="openLightbox(this)">
+{{- end -}}
+{{- if $isBlock -}}
+  {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end -}}
+  </figure>
+{{- end -}}
