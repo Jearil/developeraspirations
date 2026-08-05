@@ -1,7 +1,7 @@
 +++
 date = '2026-08-05T15:00:00-07:00'
 draft = false
-title = 'Second Brain Part 1'
+title = 'Teravangian Part 1'
 +++
 
 At work, I've been required to do a lot more with AI. I work at Google, so AI is pretty big there right now. And while I do find that I have to write less code and spend more time describing structures, the work of crafting a program is still there. However, since it does speed up development for me at this point, I decided to utilize the tool for my personal projects as well. This is partly to get better at using AI, but also to just write things I otherwise wouldn't have time to write. Incorporating local AI in some of these tools lets me build some things I couldn't before.
