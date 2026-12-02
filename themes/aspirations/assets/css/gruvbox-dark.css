@@ -1,51 +1,49 @@
-$background: #1d2021;
-$mainText: #f9f5d7;
-$header1: #37AEC2;
-$header2: #A1C854;
-$header3: #F19846;
-$header4: #CDCD23;
-
-$codeBlock: #689d6a;
-$code: #a5f829;
-
-$strong: #F19846;
-
 .gruvbox-dark {
-    background-color: $background;
-    color: $mainText;
+    --background: #1d2021;
+    --mainText: #f9f5d7;
+    --header1: #37AEC2;
+    --header2: #A1C854;
+    --header3: #F19846;
+    --header4: #CDCD23;
+    --codeBlock: #689d6a;
+    --code: #a5f829;
+    --strong: #F19846;
+
+    background-color: var(--background);
+    color: var(--mainText);
 }
 
 .gruvbox-dark h1 {
-    color: $header1;
+    color: var(--header1);
 }
 
 .gruvbox-dark h2 {
-    color: $header2;
+    color: var(--header2);
 }
 
 .gruvbox-dark h3 {
-    color: $header3;
+    color: var(--header3);
 }
 
 .gruvbox-dark h4,
 .gruvbox-dark h5,
 .gruvbox-dark h6 {
-    color: $header1;
+    color: var(--header1);
 }
 
 .gruvbox-dark pre {
     border: none
 }
 
-// Inline code only (not inside pre blocks)
+/* Inline code only (not inside pre blocks) */
 .gruvbox-dark :not(pre) > code {
-    color: $code;
+    color: var(--code);
 }
 
 .gruvbox-dark .progress-bar-filled:after,
 .gruvbox-dark .progress-bar-filled:before,
 .gruvbox-dark strong {
-    color: $strong;
+    color: var(--strong);
 }
 
 .gruvbox-dark .progress-bar-filled {

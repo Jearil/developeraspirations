@@ -1,4 +1,4 @@
-// Additional component styles
+/* Additional component styles */
 
 .container {
     max-width: 60rem;
@@ -29,7 +29,7 @@
     margin-bottom: 1em;
 }
 
-// iPhone back navigation
+/* iPhone back navigation */
 .iphone-back-nav {
     margin-bottom: 1em;
 }
@@ -45,38 +45,38 @@
     margin-right: 0.25em;
 }
 
-// Feed subscribe styles
+/* Feed subscribe styles */
 .feed-subscribe a {
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
 }
 
-// Medium-style images
+/* Medium-style images */
 .medium-image {
     margin: 2rem 0;
     text-align: center;
-
-    img {
-        max-width: 80%;
-        height: auto;
-        cursor: pointer;
-        transition: opacity 0.2s ease;
-
-        &:hover {
-            opacity: 0.9;
-        }
-    }
-
-    figcaption {
-        margin-top: 0.75rem;
-        font-size: 0.9rem;
-        color: #a89984;
-        font-style: italic;
-    }
 }
 
-// Lightbox overlay
+.medium-image img {
+    max-width: 80%;
+    height: auto;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.medium-image img:hover {
+    opacity: 0.9;
+}
+
+.medium-image figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #a89984;
+    font-style: italic;
+}
+
+/* Lightbox overlay */
 .lightbox {
     display: none;
     position: fixed;
@@ -89,28 +89,28 @@
     cursor: pointer;
     justify-content: center;
     align-items: center;
+}
 
-    &.active {
-        display: flex;
-    }
+.lightbox.active {
+    display: flex;
+}
 
-    img {
-        max-width: 95%;
-        max-height: 95%;
-        object-fit: contain;
-    }
+.lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+}
 
-    .lightbox-close {
-        position: absolute;
-        top: 1rem;
-        right: 1.5rem;
-        font-size: 2rem;
-        color: #fff;
-        cursor: pointer;
-        opacity: 0.8;
+.lightbox .lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.8;
+}
 
-        &:hover {
-            opacity: 1;
-        }
-    }
+.lightbox .lightbox-close:hover {
+    opacity: 1;
 }

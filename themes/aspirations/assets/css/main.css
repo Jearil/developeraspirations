@@ -16,9 +16,11 @@
     src: url("/assets/fonts/iosevka/iosevka-etoile.ttc");
 }
 
-$link-color: #FFA8CE;
-$current-page-color: #f08553;
-$code-color: #ce630c;
+:root {
+    --link-color: #FFA8CE;
+    --current-page-color: #f08553;
+    --code-color: #ce630c;
+}
 
 body {
     font-size: 1rem;
@@ -31,13 +33,13 @@ body {
 
 a {
     cursor: pointer;
-    color: $link-color;
+    color: var(--link-color);
     text-decoration: none;
 }
 
 a:visited {
     cursor: pointer;
-    color: $link-color;
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -51,7 +53,7 @@ a:visited {
 
 .current,
 a:visited.current {
-    color: $current-page-color;
+    color: var(--current-page-color);
 }
 
 
